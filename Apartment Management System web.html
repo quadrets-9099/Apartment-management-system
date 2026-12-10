@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apartment Management System</title>
+<meta name="claude:search" content="Apartment Management System is a working portal for a residential community with four roles: administrator, resident, maintenance worker and security guard. Covers sign-up and login, maintenance bills and payments, repair tickets, visitor passes and gate log, facility booking, notices, discussions, events, resident records and dashboards. Looks like a sidebar dashboard app, similar to society management software.">
+<style>
+:root{--ink:#17202e;--mut:#5d6b80;--bg:#f3f5f9;--card:#fff;--line:#dde3ec;--pri:#2447c5;--pri2:#e6ecff;--ok:#1b7f56;--warn:#9a5b00;--bad:#b3261e;--okb:#dff5ea;--warnb:#fdf0d5;--badb:#fde3e1;--side:#14213d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8edf5;--mut:#98a5ba;--bg:#0d1420;--card:#16202f;--line:#27344a;--pri:#7d9bff;--pri2:#1c2a4d;--ok:#4cc38a;--warn:#e0a040;--bad:#ff8a80;--okb:#12382a;--warnb:#3b2d10;--badb:#431b19;--side:#0a101b}}
+:root[data-theme="dark"]{--ink:#e8edf5;--mut:#98a5ba;--bg:#0d1420;--card:#16202f;--line:#27344a;--pri:#7d9bff;--pri2:#1c2a4d;--ok:#4cc38a;--warn:#e0a040;--bad:#ff8a80;--okb:#12382a;--warnb:#3b2d10;--badb:#431b19;--side:#0a101b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{margin:0 0 .5rem;line-height:1.2}h3{font-size:1.05rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:.55rem 1rem;background:var(--pri);color:#fff;font-weight:600}
+button.ghost{background:var(--pri2);color:var(--pri)}button.sm{padding:.25rem .6rem;font-size:.85rem}
+button.bad{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:.25rem 0 .8rem}
+td select,td input{margin:0;width:auto;min-width:90px}
+label{font-size:.88rem;font-weight:600;color:var(--mut);display:block}
+[hidden]{display:none!important}
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:var(--side);color:#fff;padding:4rem 3rem;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:2.8rem;max-width:12ch}.hero p{max-width:40ch;color:#c5d0e6}
+.skyline{display:flex;align-items:flex-end;gap:6px;height:150px;margin-bottom:2rem}
+.skyline i{display:block;width:36px;border-radius:3px 3px 0 0;background:#2f4a8f repeating-linear-gradient(0deg,transparent 0 12px,#f4d77a 12px 18px)}
+.form{padding:3rem;max-width:480px;margin:auto;width:100%}
+.tabs{display:flex;flex-wrap:wrap;margin-bottom:1.2rem}.tabs button{background:none;color:var(--mut);border-bottom:3px solid transparent;border-radius:0;padding:.4rem .2rem;margin-right:1rem}
+.tabs button.on{color:var(--pri);border-color:var(--pri)}
+.hint{font-size:.85rem;color:var(--mut)}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--side);color:#c5d0e6;padding:1.2rem 1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+aside b{color:#fff;font-size:1.1rem;display:block;margin-bottom:1.2rem}
+aside a{display:block;padding:.55rem .8rem;border-radius:8px;color:inherit;text-decoration:none;margin-bottom:2px}
+aside a.on,aside a:hover{background:#26396a;color:#fff}
+aside .who{margin-top:auto;font-size:.85rem}
+main{padding:1.8rem;max-width:1150px;width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin-bottom:1rem;color:inherit;text-decoration:none}
+.cards .card{margin:0}
+a.card:hover{border-color:var(--pri)}
+.card small{color:var(--mut)}.card strong{display:block;font-size:1.8rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.wrap{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:.65rem .85rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.85rem;color:var(--mut);background:var(--bg)}
+tr.over td{background:var(--badb)}
+.tag{padding:.12rem .6rem;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--pri2);color:var(--pri)}
+.tag.g{background:var(--okb);color:var(--ok)}.tag.w{background:var(--warnb);color:var(--warn)}.tag.b{background:var(--badb);color:var(--bad)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-bottom:2rem}
+.bars div{flex:1;background:var(--pri);border-radius:6px 6px 0 0;position:relative;min-height:4px}
+.bars span{position:absolute;bottom:-1.5rem;left:0;right:0;text-align:center;font-size:.78rem;color:var(--mut)}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:150px}
+.row>button{flex:0 0 auto;margin-bottom:.8rem}
+.notice{border-left:4px solid var(--pri);padding:.2rem 0 .2rem .9rem;margin-bottom:.8rem}
+.fac{border:1px solid var(--line);border-radius:12px;padding:1rem;background:var(--card)}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:9;padding:1rem}
+.modal div{background:var(--card);padding:1.5rem;border-radius:12px;max-width:420px;width:100%;box-shadow:0 12px 40px #0006}
+.modal p{margin:.3rem 0 1rem;white-space:pre-line}
+@media(max-width:820px){.auth{grid-template-columns:1fr}.hero{padding:2rem;min-height:260px}.hero h1{font-size:2rem}.form{padding:1.5rem}
+.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:.3rem;align-items:center}aside b{width:100%;margin:0}.grid2{grid-template-columns:1fr}main{padding:1rem}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="modal" class="modal" role="alertdialog" aria-live="assertive" hidden><div><h3 id="mt">Notice</h3><p id="mp"></p><button onclick="closeM()">OK</button></div></div>
+<script>
+const TODAY="2026-12-08",SLOTS=["06:00–09:00","09:00–12:00","12:00–15:00","15:00–18:00","18:00–21:00"];
+let U=[{n:"Admin Office",e:"admin@apt.com",p:"Admin@#123",r:"admin"},{n:"Priya Raman",e:"priya@apt.com",p:"Priya@#2026",r:"resident",unit:"A-101"},{n:"Mohan (Plumber)",e:"worker@apt.com",p:"Worker@#123",r:"worker"},{n:"Guard Selvam",e:"guard@apt.com",p:"Guard@#123",r:"security",gid:"SEC-01"}];
+let RES=[{u:"A-101",b:"A",n:"Priya Raman",t:"Owner",e:"priya@apt.com",ph:"9876500011",em:"9876500099",id:"AADHAAR-1101",from:"2024-01-15"},{u:"A-102",b:"A",n:"Karthik S",t:"Tenant",e:"karthik@mail.com",ph:"9876500022",em:"9876500098",id:"DL-5521",from:"2025-06-01"},{u:"B-201",b:"B",n:"Meena Iyer",t:"Owner",e:"meena@mail.com",ph:"9876500033",em:"9876500097",id:"AADHAAR-2201",from:"2023-03-10"},{u:"B-202",b:"B",n:"",t:"Vacant",e:"",ph:"",em:"",id:"",from:""},{u:"C-301",b:"C",n:"Arun Kumar",t:"Tenant",e:"arun@mail.com",ph:"9876500044",em:"9876500096",id:"PAN-3301",from:"2025-09-01"}];
+let HIST=[{u:"B-202",n:"Divya R",t:"Tenant",from:"2024-02-01",to:"2026-10-31"}];
+let BILLS=[{id:1,u:"A-101",m:"Dec 2026",base:2500,ut:480,pen:0,s:"Pending",days:0},{id:2,u:"A-102",m:"Nov 2026",base:2500,ut:610,pen:100,s:"Overdue",days:38},{id:3,u:"C-301",m:"Nov 2026",base:2500,ut:300,pen:50,s:"Overdue",days:12},{id:4,u:"B-201",m:"Oct 2026",base:2500,ut:350,pen:0,s:"Paid",days:0,txn:"TXN-77120",paid:"2026-10-09"},{id:5,u:"A-101",m:"Nov 2026",base:2500,ut:420,pen:0,s:"Paid",days:0,txn:"TXN-77488",paid:"2026-11-08"}];
+let TK=[{id:"TKT-1040",u:"A-101",t:"Leaking kitchen tap",cat:"Plumbing",urg:"High",loc:"Private unit",s:"In Progress",w:"worker@apt.com",sla:24},{id:"TKT-1041",u:"B-201",t:"Corridor light not working",cat:"Electrical",urg:"Medium",loc:"Block B corridor",s:"Open"},{id:"TKT-1039",u:"C-301",t:"Lift button jammed",cat:"Common Area",urg:"Low",loc:"Lift 2",s:"Resolved",w:"worker@apt.com",sla:48}];
+let VIS=[{id:1,n:"Ravi (Courier)",ph:"9000011111",u:"A-101",d:TODAY,tm:"10:30",veh:"",pur:"Parcel delivery",ty:"Delivery",code:"VP-1001",s:"Expected"},{id:2,n:"Lakshmi",ph:"9000022222",u:"B-201",d:TODAY,tm:"05:00",veh:"TN 38 AB 1234",pur:"Family visit",ty:"Guest",code:"VP-1002",s:"Inside",gate:"Main gate",guard:"SEC-01",inT:"05:00",seedOver:true},{id:3,n:"Ganesh (Electrician)",ph:"9000033333",u:"A-102",d:"2026-12-07",tm:"11:00",veh:"",pur:"Wiring repair",ty:"Service Staff",code:"VP-0990",s:"Exited",gate:"Service gate",guard:"SEC-01",inT:"11:05",outT:"12:40"}];
+let FAC=[{id:1,n:"Clubhouse",desc:"Indoor hall for meetings and small events.",time:"6 AM – 10 PM",st:"Available"},{id:2,n:"Gym",desc:"Cardio and weight training equipment.",time:"5 AM – 10 PM",st:"Available"},{id:3,n:"Swimming pool",desc:"Adult and kids pool with a shaded deck.",time:"6 AM – 8 PM",st:"Maintenance"}];
+let BK=[{id:1,f:"Clubhouse",u:"A-101",d:"2026-12-14",tm:"18:00–21:00",s:"Confirmed"}];
+let NOT=[{id:1,t:"Water supply maintenance",b:"Supply will be off on Sunday from 10 AM to 1 PM.",d:"2026-12-08"},{id:2,t:"Garbage pickup timing",b:"Pickup moves to 7 AM from next week.",d:"2026-12-03"}];
+let EV=[{id:1,n:"Annual day celebration",d:"2026-12-20",desc:"Cultural programme at the clubhouse, 6 PM."}];
+let DISC=[{id:1,t:"Parking slots in Block A",by:"Priya Raman",b:"Visitors are blocking resident slots. Any suggestions?",rep:[{by:"Karthik S",b:"A numbered visitor bay near the gate would help."}]}];
+let NF=[{to:"all",t:"Welcome to the Apartment Management System.",d:"2026-12-01"}];
+let cur=null,mode="login",page="dashboard",nid=1100,ed=null,payId=null,rateId=null,bf="All",tf={blk:"All",rng:"All",sort:"bal"},vf={d:"",u:"",ty:"All",s:"All"},vl=null,tkf={urg:"All",cat:"All"};
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),tot=b=>b.base+b.ut+b.pen;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const msg=(t,p)=>{$("mt").textContent=t;$("mp").textContent=p;$("modal").hidden=false},closeM=()=>{$("modal").hidden=true};
+const okPw=p=>p.length>=8&&/[A-Z]/.test(p)&&(p.match(/[^A-Za-z0-9]/g)||[]).length>=2,PWMSG="Password needs at least 8 characters, 1 capital letter and 2 symbols.";
+const G=["Paid","Resolved","Closed","Owner","Available","Confirmed","Exited","Valid"],W=["Pending","In Progress","Assigned","Expected","Tenant","Inside","Open"],B=["Overdue","Vacant","Maintenance","Cancelled","Rejected","Overstay","Emergency","High"];
+const tag=s=>`<span class="tag ${G.includes(s)?"g":W.includes(s)?"w":B.includes(s)?"b":""}">${esc(s)}</span>`;
+const T=(h,r,e)=>`<div class="wrap"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.length?r.map(x=>`<tr${x.over?' class="over"':""}>${x.c.map(c=>`<td>${c}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${h.length}">${e}</td></tr>`}</tbody></table></div>`;
+const R=(c,over)=>({c,over});
+const I=(id,l,t="text",x="",val="")=>`<label>${l}<input id="${id}" type="${t}" value="${esc(val)}" ${x}></label>`;
+const S=(id,l,o,sel,x="")=>`<label>${l}<select id="${id}" ${x}>${o.map(a=>`<option${a==sel?" selected":""}>${a}</option>`).join("")}</select></label>`;
+const opts=(a,all)=>(all?["All"]:[]).concat(a);
+const nf=(to,t)=>NF.unshift({to,t,d:TODAY});
+const mine=l=>cur.r=="admin"?l:l.filter(x=>x.u==cur.unit);
+const nameOf=u=>(RES.find(x=>x.u==u)||{}).n||"-";
+const nowT=()=>new Date().toTimeString().slice(0,5);
+const mins=t=>+t.split(":")[0]*60+ +t.split(":")[1];
+const isOver=x=>x.s=="Inside"&&(x.seedOver||mins(nowT())-mins(x.inT)>240);
+const unitsOcc=()=>RES.filter(x=>x.t!="Vacant");
+/* ---------- accounts ---------- */
+function authView(){let f="";
+if(mode=="login")f=`${I("em","Email","email",'autocomplete="username"')}${I("pw","Password","password",'autocomplete="current-password"')}${S("rl","Log in as",["Resident","Admin","Maintenance worker","Security guard"])}<button onclick="login()">Log in</button><p class="hint">Quick demo accounts:</p><div class="row"><button type="button" class="ghost" onclick="demo(0)">Admin</button><button type="button" class="ghost" onclick="demo(1)">Resident</button><button type="button" class="ghost" onclick="demo(2)">Worker</button><button type="button" class="ghost" onclick="demo(3)">Guard</button></div><p class="hint">Anyone can log in: type any email and password, choose a role, then press Log in.</p>`;
+if(mode=="signup")f=`${I("nm","Full name")}${I("un","Unit number","text",'placeholder="A-101"')}${I("em","Email","email")}${I("pw","Password","password")}<button onclick="signup()">Create account</button><p class="hint">8+ characters, 1 capital letter, 2 symbols. A verification email is sent after sign-up.</p>`;
+if(mode=="reset")f=`${I("em","Email","email")}${I("pw","New password","password")}<button onclick="reset()">Reset password</button><p class="hint">A verification link is emailed before the password changes.</p>`;
+return `<div class="auth"><section class="hero"><div class="skyline" aria-hidden="true"><i style="height:70px"></i><i style="height:120px"></i><i style="height:95px"></i><i style="height:150px"></i><i style="height:80px"></i></div><h1>Apartment Management System</h1><p>Bills, repairs, visitors, bookings and notices for the whole community in one place.</p></section><section class="form"><div class="tabs">${[["login","Log in"],["signup","Sign up"],["reset","Forgot password"]].map(m=>`<button class="${mode==m[0]?"on":""}" onclick="setMode('${m[0]}')">${m[1]}</button>`).join("")}</div>${f}</section></div>`}
+const demo=i=>{cur=U[i];page="dashboard";draw()};
+const setMode=m=>{mode=m;draw()};
+function login(){const role=["resident","admin","worker","security"][["Resident","Admin","Maintenance worker","Security guard"].indexOf($("rl").value)],e=v("em").toLowerCase()||"guest@apt.com",nm=e.split("@")[0].replace(/[._]+/g," ");cur=U.find(x=>x.r==role&&x.e==e)||{n:nm.charAt(0).toUpperCase()+nm.slice(1),e:role=="worker"?"worker@apt.com":e,r:role,unit:"A-101",gid:"SEC-01"};page="dashboard";draw()}
+function signup(){const e=v("em").toLowerCase();if(!v("nm")||!v("un")||!/^\S+@\S+\.\S+$/.test(e))return msg("Missing details","Enter your name, unit number and a valid email address.");if(U.some(x=>x.e==e))return msg("Email already exists","Log in instead, or sign up with a different email.");if(!okPw($("pw").value))return msg("Invalid password",PWMSG);U.push({n:v("nm"),e,p:$("pw").value,r:"resident",unit:v("un").toUpperCase()});msg("Account created","A verification email has been sent. You can now log in.");mode="login";draw()}
+function reset(){const u=U.find(x=>x.e==v("em").toLowerCase());if(!u)return msg("Email not found","No account uses that email.");if(!okPw($("pw").value))return msg("Enter a valid password",PWMSG);u.p=$("pw").value;msg("Password changed","Log in with your new password.");mode="login";draw()}
+const logout=()=>{cur=null;mode="login";page="dashboard";draw()};
+const NAVS={admin:["dashboard","residents","billing","maintenance","visitors","facilities","community","alerts"],resident:["dashboard","billing","maintenance","visitors","facilities","community","alerts"],worker:["dashboard","maintenance","alerts"],security:["dashboard","visitors","residents","alerts"]};
+const LBL={dashboard:"Dashboard",residents:"Residents",billing:"Billing",maintenance:"Maintenance",visitors:"Visitors",facilities:"Facilities",community:"Community",alerts:"Notifications"};
+const shell=()=>`<div class="app"><aside><b>Apartment Mgmt</b>${NAVS[cur.r].map(n=>`<a href="#${n}" onclick="nav('${n}');return false" class="${page==n?"on":""}">${LBL[n]}</a>`).join("")}<div class="who">${esc(cur.n)} (${cur.r})<br><button class="ghost sm" onclick="logout()">Logout</button></div></aside><main id="main"></main></div>`;
+const P={};
+const C=(l,val,h)=>`<${h?`a href="#${h}" onclick="nav('${h}');return false"`:"div"} class="card"><small>${l}</small><strong>${val}</strong></${h?"a":"div"}>`;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+P.dashboard=()=>{const r=cur.r;let c="",ex="";
+if(r=="admin"){const b=BILLS,paid=b.filter(x=>x.s=="Paid"),pend=b.filter(x=>x.s!="Paid"),occ=unitsOcc().length,tk=TK;
+c=C("Total residents",occ,"residents")+C("Occupied",`${occ} (${pct(occ,RES.length)}%)`,"residents")+C("Vacant",`${RES.length-occ} (${pct(RES.length-occ,RES.length)}%)`,"residents")+C("Revenue collected","₹"+paid.reduce((s,x)=>s+tot(x),0),"billing")+C("Bills generated / paid",`${b.length} / ${paid.length}`,"billing")+C("Outstanding","₹"+pend.reduce((s,x)=>s+tot(x),0),"billing")+C("Overdue bills",b.filter(x=>x.s=="Overdue").length,"billing")+C("Requests: pending / in progress / resolved",`${tk.filter(x=>["Open","Assigned"].includes(x.s)).length} / ${tk.filter(x=>x.s=="In Progress").length} / ${tk.filter(x=>["Resolved","Closed"].includes(x.s)).length}`,"maintenance")+C("Visitors on premises",VIS.filter(x=>x.s=="Inside").length,"visitors")+C("Visitors today",VIS.filter(x=>x.d==TODAY).length,"visitors");
+const m=[["Jul",5200],["Aug",6100],["Sep",5800],["Oct",7400],["Nov",6600]];
+ex=`<div class="grid2"><div class="card"><h3>Monthly revenue (₹, sample history)</h3><div class="bars">${m.map(x=>`<div style="height:${Math.round(x[1]/7400*100)}%" title="₹${x[1]}"><span>${x[0]}</span></div>`).join("")}</div></div><div class="card"><h3>Maintenance by category</h3><div class="bars">${["Plumbing","Electrical","HVAC","Common Area","Structural"].map(k=>{const n=TK.filter(x=>x.cat==k).length;return `<div style="height:${Math.max(n,0)*40+4}px" title="${n}"><span>${k.slice(0,5)}</span></div>`}).join("")}</div></div></div>`}
+if(r=="resident"){const b=mine(BILLS),t=mine(TK);c=C("Bills pending","₹"+b.filter(x=>x.s!="Paid").reduce((s,x)=>s+tot(x),0),"billing")+C("Bills paid","₹"+b.filter(x=>x.s=="Paid").reduce((s,x)=>s+tot(x),0),"billing")+C("My open requests",t.filter(x=>x.s!="Closed").length,"maintenance")+C("My bookings",mine(BK).filter(x=>x.s=="Confirmed").length,"facilities")+C("Upcoming events",EV.length,"community");ex=`<div class="card"><h3>Latest notice</h3><div class="notice"><b>${esc(NOT[0].t)}</b><br>${esc(NOT[0].b)}</div></div>`}
+if(r=="worker"){const t=TK.filter(x=>x.w==cur.e);c=C("Assigned to me",t.filter(x=>x.s=="Assigned").length,"maintenance")+C("In progress",t.filter(x=>x.s=="In Progress").length,"maintenance")+C("Resolved",t.filter(x=>["Resolved","Closed"].includes(x.s)).length,"maintenance")}
+if(r=="security")c=C("Expected today",VIS.filter(x=>x.d==TODAY&&x.s=="Expected").length,"visitors")+C("Inside now",VIS.filter(x=>x.s=="Inside").length,"visitors")+C("Overstay alerts",VIS.filter(isOver).length,"visitors");
+return `<h2>Welcome, ${esc(cur.n.split(" ")[0])}</h2><div class="cards">${c}</div>${ex}`};
+/* residents */
+let rq="",rt="All";
+P.residents=()=>{const a=cur.r=="admin";return `<h2>Resident directory</h2><div class="row"><label>Search<input id="q" value="${esc(rq)}" placeholder="Unit, name or block" oninput="rq=this.value;rows()"></label>${S("ty","Occupancy",opts(["Owner","Tenant","Vacant"],1),rt,'onchange="rt=this.value;rows()"')}</div><div id="tb"></div>`+(a?`<h3>Create or assign resident profile</h3><div class="card"><div class="row">${S("ru","Unit",RES.map(x=>x.u),RES.find(x=>x.t=="Vacant")?RES.find(x=>x.t=="Vacant").u:"")}${I("rn","Full name")}${I("rp","Phone","tel")}${I("re","Email","email")}${I("rem","Emergency contact","tel")}${I("rid","ID proof reference")}${S("rty","Occupancy type",["Owner","Tenant"])}${I("rd","Start date","date")}</div><button onclick="addRes()">Save profile</button><p class="hint">Saving marks the unit Occupied and archives any earlier tenancy.</p></div><h3>Tenancy history</h3>${T(["Unit","Resident","Type","From","To"],HIST.map(h=>R([h.u,esc(h.n),h.t,h.from,h.to])),"No past tenancies.")}`:"")};
+function rows(){const q=rq.toLowerCase(),a=cur.r=="admin";$("tb").innerHTML=T(["Unit","Block","Name","Occupancy","Email","Phone","Since"].concat(a?["Move-out"]:[]),RES.filter(x=>(rt=="All"||x.t==rt)&&(x.n+x.u+"Block "+x.b).toLowerCase().includes(q)).map(x=>R([x.u,x.b,esc(x.n||"-"),tag(x.t),esc(x.e||"-"),esc(x.ph||"-"),x.from||"-"].concat(a?[x.t=="Vacant"?"":`<button class="sm ghost" onclick="moveOut('${x.u}')">Move out</button>`]:[]))),"No residents match. Clear the search to see everyone.")}
+function addRes(){const ph=v("rp"),e=v("re");if(!v("rn")||!v("rem")||!v("rid")||!v("rd"))return msg("Missing details","Full name, phone, email, emergency contact, ID proof and start date are all required.");if(!/^[0-9+ ]{10,15}$/.test(ph))return msg("Invalid phone","Enter 10 to 15 digits.");if(!/^\S+@\S+\.\S+$/.test(e))return msg("Invalid email","Enter an email like name@example.com.");const x=RES.find(y=>y.u==$("ru").value);if(x.t!="Vacant")HIST.unshift({u:x.u,n:x.n,t:x.t,from:x.from,to:TODAY});Object.assign(x,{n:v("rn"),t:$("rty").value,e,ph,em:v("rem"),id:v("rid"),from:v("rd")});go()}
+function moveOut(u){const x=RES.find(y=>y.u==u);HIST.unshift({u,n:x.n,t:x.t,from:x.from,to:TODAY});Object.assign(x,{n:"",t:"Vacant",e:"",ph:"",em:"",id:"",from:""});go()}
+/* billing */
+P.billing=()=>cur.r=="admin"?billAdmin():billRes();
+function billRes(){const b=mine(BILLS).filter(x=>bf=="All"||x.s==bf),pb=BILLS.find(x=>x.id==payId);
+return `<h2>My bills</h2>${pb?`<div class="card"><h3>Pay ${pb.m} bill: ₹${tot(pb)}</h3><div class="row">${I("cn","Card number","text",'inputmode="numeric" placeholder="16 digits"')}<button onclick="pay()">Pay ₹${tot(pb)}</button><button class="ghost" onclick="payId=null;go()">Cancel</button></div><p class="hint">Demo gateway: a card number ending 0000 fails; any other number succeeds.</p></div>`:""}<div class="row">${S("bfl","Status",opts(["Pending","Paid","Overdue"],1),bf,'onchange="bf=this.value;go()"')}</div>${T(["Month","Base","Utilities","Penalty","Total","Status",""],b.map(x=>R([x.m,"₹"+x.base,"₹"+x.ut,"₹"+x.pen,`<b>₹${tot(x)}</b>`,tag(x.s),x.s=="Paid"?`<button class="sm ghost" onclick="receipt(${x.id})">Download receipt</button>`:`<button class="sm" onclick="payId=${x.id};go()">Pay now</button>`])),"No bills in this status.")}`}
+function pay(){const n=v("cn").replace(/\s/g,"");if(!/^\d{12,19}$/.test(n))return msg("Invalid card","Enter a card number with 12 to 19 digits.");const b=BILLS.find(x=>x.id==payId);if(n.endsWith("0000"))return msg("Payment failed","The payment gateway declined the transaction. Your bill is still "+b.s+". Try again or use another card.");b.s="Paid";b.days=0;b.txn="TXN-"+Math.floor(10000+Math.random()*89999);b.paid=TODAY;payId=null;nf(cur.unit,"Payment received for "+b.m+" ("+b.txn+").");msg("Payment successful","Transaction "+b.txn+" for ₹"+tot(b)+". The bill is now Paid.");go()}
+function receipt(id){const b=BILLS.find(x=>x.id==id);msg("Payment receipt "+b.txn,`Unit ${b.u} · ${nameOf(b.u)}\nBill period: ${b.m}\nBase ₹${b.base} + Utilities ₹${b.ut} + Penalty ₹${b.pen}\nAmount paid: ₹${tot(b)}\nDate: ${b.paid||TODAY} · Method: Online\n\nThe live system would export this as a PDF file.`)}
+function billAdmin(){const un=BILLS.filter(x=>x.s!="Paid").filter(x=>(tf.blk=="All"||x.u[0]==tf.blk)&&(tf.rng=="All"||(tf.rng=="1–30"?x.days>=1&&x.days<=30:x.days>30))).sort((a,b)=>tf.sort=="bal"?tot(b)-tot(a):b.days-a.days);
+return `<h2>Billing</h2><div class="card"><h3>Generate maintenance bills</h3><div class="row"><label>Units (select one or more)<select id="bu" multiple size="4">${unitsOcc().map(x=>`<option>${x.u}</option>`).join("")}</select></label>${I("bb","Base maintenance (₹)","number","","2500")}${I("bt","Utility usage (₹)","number","","0")}${I("bp","Penalty fee (₹)","number","","0")}</div><button onclick="genBill()">Generate bills</button></div><h3>All bills</h3>${T(["Unit","Resident","Month","Base","Utilities","Penalty","Total","Status"],BILLS.map(x=>R([x.u,esc(nameOf(x.u)),x.m,"₹"+x.base,"₹"+x.ut,"₹"+x.pen,`<b>₹${tot(x)}</b>`,tag(x.s)])),"No bills.")}<h3>Pending and overdue payments</h3><div class="row">${S("tb1","Block",opts(["A","B","C"],1),tf.blk,'onchange="tf.blk=this.value;go()"')}${S("tr1","Days overdue",["All","1–30","30+"],tf.rng,'onchange="tf.rng=this.value;go()"')}${S("ts1","Sort by",["bal","days"],tf.sort,'onchange="tf.sort=this.value;go()"')}</div>${T(["Unit","Block","Resident","Outstanding","Days overdue","Status"],un.map(x=>R([x.u,x.u[0],esc(nameOf(x.u)),"₹"+tot(x),x.days||"-",tag(x.s)])),"No unpaid accounts match.")}<p><b>Total outstanding: ₹${un.reduce((s,x)=>s+tot(x),0)}</b></p>`}
+function genBill(){const sel=[...$("bu").selectedOptions].map(o=>o.value);if(!sel.length)return msg("Select units","Choose at least one apartment unit.");sel.forEach(u=>{BILLS.unshift({id:++nid,u,m:"Dec 2026",base:+$("bb").value||0,ut:+$("bt").value||0,pen:+$("bp").value||0,s:"Pending",days:0});nf(u,"A new maintenance bill for Dec 2026 is ready.")});msg("Bills generated",sel.length+" bill(s) created with status Pending. Residents have been notified.");go()}
+/* maintenance */
+const CATS=["Plumbing","Electrical","HVAC","Common Area","Structural"],URG=["Low","Medium","High","Emergency"];
+const chk=f=>{if(f.length>3)return"Attach up to 3 files.";for(const x of f){if(!/\.(png|jpe?g|pdf)$/i.test(x.name))return x.name+" is not a PNG, JPG or PDF file.";if(x.size>5*1048576)return x.name+" is larger than 5 MB."}return""};
+P.maintenance=()=>{const r=cur.r;let h="<h2>Maintenance requests</h2>";
+if(r=="resident"){const rt=TK.find(x=>x.id==rateId);
+if(rt)h+=`<div class="card"><h3>Rate the repair for ${rt.id}</h3><div class="row">${S("star","Rating (1–5 stars)",["5","4","3","2","1"])}${S("rsn","Reason (required for 1–2 stars)",["Incomplete Work","Unprofessional","Delayed"])}</div><label>Feedback (optional)<input id="fb"></label><button onclick="rate()">Submit rating</button> <button class="ghost" onclick="rateId=null;go()">Skip</button></div>`;
+h+=`<div class="card"><h3>New request</h3><div class="row">${I("tt","Title")}${S("tc","Category",CATS)}${S("tu","Urgency",URG,"Medium")}${I("tl","Location","text",'placeholder="Private unit or common area"')}</div><label>Attachments (up to 3 files, PNG/JPG/PDF, 5 MB each)<input id="tf" type="file" multiple accept=".png,.jpg,.jpeg,.pdf"></label><button onclick="addTk()">Submit request</button></div>`;
+h+=T(["Ticket","Issue","Category","Urgency","Status",""],mine(TK).map(x=>R([x.id,esc(x.t),x.cat,tag(x.urg),tag(x.s),x.s=="Resolved"?`<button class="sm" onclick="closeTk('${x.id}')">Accept fix</button> <button class="sm ghost" onclick="autoTk('${x.id}')">Simulate 48h no reply</button>`:x.esc?"Escalated":""])),"No requests yet. Submit one above.")}
+if(r=="admin"){const q=TK.filter(x=>["Open"].includes(x.s)&&(tkf.urg=="All"||x.urg==tkf.urg)&&(tkf.cat=="All"||x.cat==tkf.cat));
+h+=`<h3>Unassigned tickets</h3><div class="row">${S("fu","Urgency",opts(URG,1),tkf.urg,'onchange="tkf.urg=this.value;go()"')}${S("fc","Category",opts(CATS,1),tkf.cat,'onchange="tkf.cat=this.value;go()"')}</div>`+T(["Ticket","Unit","Issue","Urgency","Worker","Target SLA (hours)",""],q.map(x=>R([x.id,x.u,esc(x.t),tag(x.urg),`<select id="w_${x.id}">${U.filter(u=>u.r=="worker").map(u=>`<option value="${u.e}">${esc(u.n)}</option>`).join("")}</select>`,`<input id="s_${x.id}" type="number" value="24" min="1">`,`<button class="sm" onclick="assign('${x.id}')">Assign</button>`])),"No unassigned tickets.")+`<h3>All tickets</h3>`+T(["Ticket","Unit","Issue","Category","Urgency","Status","Worker","SLA"],TK.map(x=>R([x.id,x.u,esc(x.t),x.cat,tag(x.urg),tag(x.s),esc(x.w||"-"),x.sla?x.sla+"h":"-"])),"No tickets.")}
+if(r=="worker")h+=T(["Ticket","Unit","Issue","Location","SLA","Status","Action"],TK.filter(x=>x.w==cur.e).map(x=>R([x.id,x.u,esc(x.t),esc(x.loc),x.sla+"h",tag(x.s),x.s=="Assigned"?`<button class="sm" onclick="startTk('${x.id}')">Start work</button>`:x.s=="In Progress"?`<input id="p_${x.id}" type="file" accept=".png,.jpg,.jpeg" aria-label="Proof photo"> <input id="n_${x.id}" placeholder="Notes (optional)"> <button class="sm" onclick="resolveTk('${x.id}')">Mark resolved</button>`:""])),"No tickets assigned to you.");
+return h};
+function addTk(){const f=$("tf").files;if(!v("tt")||!v("tl"))return msg("Missing details","Title and location are required.");const e=chk(f);if(e)return msg("Attachment problem",e);const id="TKT-"+(++nid);TK.unshift({id,u:cur.unit,t:v("tt"),cat:$("tc").value,urg:$("tu").value,loc:v("tl"),s:"Open"});nf(cur.unit,"Request received. Your ticket ID is "+id+".");msg("Request submitted","Your ticket ID is "+id+". A confirmation has been sent.");go()}
+function assign(id){const t=TK.find(x=>x.id==id);t.w=$("w_"+id).value;t.sla=+$("s_"+id).value||24;t.s="Assigned";nf("worker","New task "+id+": "+t.t+" ("+t.loc+"). Target "+t.sla+"h.");nf(t.u,"Ticket "+id+" has been assigned to a worker.");go()}
+function startTk(id){TK.find(x=>x.id==id).s="In Progress";go()}
+function resolveTk(id){if(!$("p_"+id).files.length)return msg("Proof photo required","Upload at least one photo of the resolved issue.");const t=TK.find(x=>x.id==id);t.s="Resolved";t.note=v("n_"+id);nf(t.u,"Ticket "+id+" is resolved. Please inspect and confirm the repair.");go()}
+function closeTk(id){TK.find(x=>x.id==id).s="Closed";rateId=id;go()}
+function autoTk(id){TK.find(x=>x.id==id).s="Closed";nf(cur.unit,"Ticket "+id+" was closed automatically after 48 hours without a response.");msg("Ticket closed","No response within 48 hours, so the ticket closed automatically.");go()}
+function rate(){const s=+$("star").value;if(s<=2){const t=TK.find(x=>x.id==rateId),id="TKT-"+(++nid);TK.unshift({id,u:t.u,t:"Escalation: "+t.t,cat:t.cat,urg:"High",loc:t.loc,s:"Open",esc:true});nf("admin","High-priority escalation "+id+" created: "+$("rsn").value+".")}rateId=null;msg("Thank you","Your rating has been saved."+(s<=2?" A high-priority escalation ticket was created.":""));go()}
+/* visitors */
+P.visitors=()=>{const r=cur.r;let h="<h2>Visitors</h2>";
+if(r=="resident"){h+=`<div class="card"><h3>Pre-register a visitor</h3><div class="row">${I("vn","Visitor name")}${I("vp","Phone","tel")}${I("vd","Arrival date","date","",TODAY)}${I("vt","Arrival time","time","","12:00")}${I("vv","Vehicle number (optional)")}${I("vu","Purpose of visit")}${S("vy","Visitor type",["Guest","Delivery","Service Staff"])}</div><button onclick="addVis()">Generate pass</button></div>`+T(["Visitor","Date","Time","Purpose","Pass code","Status"],mine(VIS).map(x=>R([esc(x.n),x.d,x.tm,esc(x.pur),`<b>${x.code}</b>`,tag(x.s)])),"No visitors registered.")}
+if(r=="security"){h+=`<div class="card"><h3>Verify pass</h3><div class="row">${I("pc","Pass code","text",'placeholder="VP-1001"')}${S("gt","Entry gate",["Main gate","Service gate"])}<button onclick="look()">Look up</button></div>${vl?lookRes():""}</div><h3>Inside now</h3>`+T(["Visitor","Unit","Gate","In","Alert",""],VIS.filter(x=>x.s=="Inside").map(x=>R([esc(x.n),x.u,x.gate,x.inT,isOver(x)?tag("Overstay"):"",`<button class="sm" onclick="out(${x.id})">Check out</button>`],isOver(x))),"Nobody is inside.")}
+if(r=="admin"||r=="security"){const l=VIS.filter(x=>(!vf.d||x.d==vf.d)&&(!vf.u||x.u.toLowerCase().includes(vf.u.toLowerCase()))&&(vf.ty=="All"||x.ty==vf.ty)&&(vf.s=="All"||x.s==vf.s));
+h+=`<h3>Visitor log</h3><div class="row"><label>Date<input type="date" value="${vf.d}" onchange="vf.d=this.value;go()"></label><label>Flat number<input value="${esc(vf.u)}" onchange="vf.u=this.value;go()"></label>${S("vfy","Type",opts(["Guest","Delivery","Service Staff"],1),vf.ty,'onchange="vf.ty=this.value;go()"')}${S("vfs","Status",opts(["Expected","Inside","Exited","Rejected"],1),vf.s,'onchange="vf.s=this.value;go()"')}</div>`+T(["Visitor","Unit","Type","Date","Status","Gate","Guard","In","Out","Alert"],l.map(x=>R([esc(x.n),x.u,x.ty,x.d,tag(x.s),x.gate||"-",x.guard||"-",x.inT||"-",x.outT||"-",isOver(x)?tag("Overstay"):""],isOver(x))),"No visitors match these filters.")}
+return h};
+function addVis(){if(!v("vn")||!v("vu")||!v("vd"))return msg("Missing details","Visitor name, purpose and arrival date are required.");if(!/^[0-9+ ]{10,15}$/.test(v("vp")))return msg("Invalid phone","Enter 10 to 15 digits.");const code="VP-"+Math.floor(1000+Math.random()*8999);VIS.unshift({id:++nid,n:v("vn"),ph:v("vp"),u:cur.unit,d:v("vd"),tm:v("vt"),veh:v("vv"),pur:v("vu"),ty:$("vy").value,code,s:"Expected"});msg("Pass created","Share pass code "+code+" with your visitor.");go()}
+function look(){vl=VIS.find(x=>x.code==v("pc").toUpperCase())||{none:1};go()}
+function lookRes(){if(vl.none)return `<p>${tag("Rejected")} Pass not found. Check the code.</p>`;const bad=vl.s!="Expected"?"This pass was already used or rejected.":vl.d!=TODAY?"Outside the arrival window: pass is for "+vl.d+".":"";return `<div class="notice"><b>${esc(vl.n)}</b> for unit ${vl.u} (${nameOf(vl.u)})<br>${vl.ty} · ${esc(vl.pur)} · ${vl.d} ${vl.tm} ${vl.veh?"· "+esc(vl.veh):""}<br>${bad?tag("Rejected")+" "+bad:tag("Valid")+" Pass is valid."}</div>${bad?"":`<button onclick="checkIn()">Check in</button> <button class="bad" onclick="rej()">Reject</button>`}`}
+function checkIn(){Object.assign(vl,{s:"Inside",gate:$("gt").value,guard:cur.gid,inT:nowT()});nf(vl.u,vl.n+" has arrived.");vl=null;go()}
+function rej(){vl.s="Rejected";vl=null;go()}
+function out(id){const x=VIS.find(y=>y.id==id);x.s="Exited";x.outT=nowT();go()}
+/* facilities */
+P.facilities=()=>{const a=cur.r=="admin",r=cur.r=="resident";let h="<h2>Facilities</h2><div class='cards'>"+FAC.map(f=>`<div class="fac"><h3>${esc(f.n)} ${tag(f.st)}</h3><p>${esc(f.desc)}</p><small>${f.time}</small>${a?`<div class="row" style="margin-top:.6rem"><button class="sm ghost" onclick="togF(${f.id})">${f.st=="Available"?"Mark under maintenance":"Mark available"}</button><button class="sm bad" onclick="delF(${f.id})">Remove</button></div>`:""}</div>`).join("")+"</div>";
+if(r)h+=`<div class="card"><h3>Book a facility</h3><div class="row">${S("ff","Facility",FAC.filter(f=>f.st=="Available").map(f=>f.n))}${I("fd","Date","date","",TODAY)}${S("fs","Time slot",SLOTS)}<button onclick="book()">Book</button></div></div>`;
+if(a)h+=`<div class="card"><h3>Add or update facility</h3><div class="row">${I("an","Name")}${I("ad","Description")}${I("at","Timings","text",'placeholder="6 AM – 9 PM"')}<button onclick="addF()">Save facility</button></div><p class="hint">Using an existing name updates its details.</p></div>`;
+h+=`<h3>${a?"Booking schedule":"My booking history"}</h3>`+T(["Facility","Unit","Date","Slot","Status",""],mine(BK).map(b=>R([b.f,b.u,b.d,b.tm,tag(b.s),b.s=="Confirmed"?`<button class="sm bad" onclick="unbook(${b.id})">Cancel</button>`:""])),"No bookings yet.");return h};
+function book(){const f=$("ff").value,d=$("fd").value,s=$("fs").value;if(!f)return msg("No facility available","All facilities are under maintenance.");if(!d||d<TODAY)return msg("Pick a valid date","Choose today or a future date.");if(BK.some(b=>b.f==f&&b.d==d&&b.tm==s&&b.s=="Confirmed"))return msg("Slot already booked",f+" is taken on "+d+" for "+s+". Choose another slot.");BK.unshift({id:++nid,f,u:cur.unit,d,tm:s,s:"Confirmed"});nf(cur.unit,"Booking confirmed: "+f+", "+d+", "+s+".");msg("Booking confirmed",f+"\n"+d+" · "+s);go()}
+function unbook(id){const b=BK.find(x=>x.id==id);b.s="Cancelled";nf(b.u,"Booking cancelled: "+b.f+", "+b.d+", "+b.tm+".");msg("Booking cancelled","The slot is available again and the booking is kept in history.");go()}
+function togF(id){const f=FAC.find(x=>x.id==id);f.st=f.st=="Available"?"Maintenance":"Available";nf("all",f.n+" is now "+(f.st=="Available"?"available":"under maintenance")+".");go()}
+function delF(id){FAC=FAC.filter(x=>x.id!=id);go()}
+function addF(){if(!v("an"))return msg("Name required","Enter the facility name.");const f=FAC.find(x=>x.n.toLowerCase()==v("an").toLowerCase());if(f){f.desc=v("ad")||f.desc;f.time=v("at")||f.time}else FAC.push({id:++nid,n:v("an"),desc:v("ad"),time:v("at")||"6 AM – 9 PM",st:"Available"});go()}
+/* community */
+P.community=()=>{const a=cur.r=="admin",n=ed&&ed.k=="n"?NOT.find(x=>x.id==ed.id):null,e=ed&&ed.k=="e"?EV.find(x=>x.id==ed.id):null;let h="<h2>Community</h2><h3>Announcements</h3>";
+if(a)h+=`<div class="card"><div class="row">${I("nt","Title","text","",n?n.t:"")}${I("nb","Message","text","",n?n.b:"")}<button onclick="postN()">${n?"Save changes":"Post notice"}</button></div></div>`;
+h+=[...NOT].sort((x,y)=>y.d.localeCompare(x.d)||y.id-x.id).map(x=>`<div class="card notice"><b>${esc(x.t)}</b> <small class="hint">${x.d}</small><p>${esc(x.b)}</p>${a?`<button class="sm ghost" onclick="ed={k:'n',id:${x.id}};go()">Edit</button> <button class="sm bad" onclick="NOT=NOT.filter(y=>y.id!=${x.id});go()">Delete</button>`:""}</div>`).join("")||"<p>No announcements.</p>";
+h+="<h3>Upcoming events</h3>";
+if(a)h+=`<div class="card"><div class="row">${I("en","Event name","text","",e?e.n:"")}${I("ed","Date","date","",e?e.d:"")}${I("ex","Description","text","",e?e.desc:"")}<button onclick="postE()">${e?"Save changes":"Add event"}</button></div></div>`;
+h+=T(["Event","Date","Details",""],[...EV].sort((x,y)=>x.d.localeCompare(y.d)).map(x=>R([esc(x.n),x.d,esc(x.desc),a?`<button class="sm ghost" onclick="ed={k:'e',id:${x.id}};go()">Edit</button> <button class="sm bad" onclick="EV=EV.filter(y=>y.id!=${x.id});go()">Delete</button>`:""])),"No upcoming events.");
+h+="<h3>Discussions</h3>";
+if(cur.r=="resident")h+=`<div class="card"><div class="row">${I("dt","Topic")}${I("db","Your message")}<button onclick="postD()">Start discussion</button></div></div>`;
+h+=DISC.map(d=>`<div class="card"><b>${esc(d.t)}</b> <small class="hint">by ${esc(d.by)}</small><p>${esc(d.b)}</p>${d.rep.map(r=>`<div class="notice"><small class="hint">${esc(r.by)}</small><br>${esc(r.b)}</div>`).join("")}${cur.r=="resident"?`<div class="row"><input id="rp${d.id}" placeholder="Write a reply" aria-label="Reply"><button class="sm" onclick="reply(${d.id})">Reply</button></div>`:""}${a?`<button class="sm bad" onclick="DISC=DISC.filter(y=>y.id!=${d.id});go()">Remove post</button>`:""}</div>`).join("")||"<p>No discussions yet.</p>";return h};
+function postN(){if(!v("nt")||!v("nb"))return msg("Complete the notice","Add a title and a message.");if(ed&&ed.k=="n"){const n=NOT.find(x=>x.id==ed.id);n.t=v("nt");n.b=v("nb")}else NOT.unshift({id:++nid,t:v("nt"),b:v("nb"),d:TODAY});ed=null;go()}
+function postE(){if(!v("en")||!v("ed"))return msg("Complete the event","Add an event name and date.");if(ed&&ed.k=="e"){const x=EV.find(y=>y.id==ed.id);Object.assign(x,{n:v("en"),d:v("ed"),desc:v("ex")})}else EV.push({id:++nid,n:v("en"),d:v("ed"),desc:v("ex")});ed=null;go()}
+function postD(){if(!v("dt")||!v("db"))return msg("Complete the post","Add a topic and a message.");DISC.unshift({id:++nid,t:v("dt"),by:cur.n,b:v("db"),rep:[]});go()}
+function reply(id){const t=v("rp"+id);if(!t)return msg("Write a reply","The reply is empty.");DISC.find(d=>d.id==id).rep.push({by:cur.n,b:t});go()}
+/* notifications */
+P.alerts=()=>`<h2>Notifications</h2>`+T(["Date","Message"],NF.filter(n=>n.to=="all"||n.to==cur.unit||n.to==cur.r).map(n=>R([n.d,esc(n.t)])),"No notifications.");
+function nav(p){page=p;ed=null;payId=null;vl=null;rateId=null;try{history.replaceState(null,"","#"+p)}catch(e){}window.scrollTo(0,0);go()}
+function go(){if(!NAVS[cur.r].includes(page))page="dashboard";$("root").innerHTML=shell();$("main").innerHTML=P[page]();if(page=="residents")rows()}
+const draw=()=>{if(cur)go();else $("root").innerHTML=authView()};
+window.addEventListener("hashchange",()=>{const p=location.hash.slice(1);if(cur&&p!=page&&NAVS[cur.r].includes(p))nav(p)});
+draw();
+</script>
+</body>
+</html>
